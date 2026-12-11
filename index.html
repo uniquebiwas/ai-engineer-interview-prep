@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Interview Question Practice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(91, 107, 244, 0.1), transparent 35rem),
+        #f5f7fb;
+    }
+
+    main {
+      width: min(100%, 920px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #5967d9;
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+
+    .intro {
+      margin: 14px 0 30px;
+      color: #667085;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .overview-heading {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .overview-description {
+      margin: 0 0 18px;
+      color: #667085;
+      line-height: 1.55;
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(89, 103, 217, 0.35);
+      outline-offset: 2px;
+    }
+
+    .path-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 204px;
+      padding: 20px;
+      border: 1px solid #e5e8f0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 26px rgba(27, 39, 78, 0.045);
+    }
+
+    .path-card-top {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .path-step,
+    .path-count {
+      color: #5967d9;
+      font-size: 0.74rem;
+      font-weight: 750;
+    }
+
+    .path-count {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f0f1ff;
+    }
+
+    .path-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .path-card p {
+      flex: 1;
+      margin: 0 0 16px;
+      color: #667085;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .path-card button {
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: 0.82rem;
+    }
+
+    .practice-toolbar {
+      margin-bottom: 14px;
+    }
+
+    .back-button {
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid #d9deea;
+      background: #fff;
+      color: #475467;
+      font-size: 0.84rem;
+    }
+
+    .back-button:hover {
+      background: #f0f2f8;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid #e5e8f0;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 14px 40px rgba(27, 39, 78, 0.07);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .topic-name {
+      margin: 0;
+      color: #5967d9;
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .topic-module {
+      margin: 5px 0 0;
+      color: #818a9c;
+      font-size: 0.78rem;
+    }
+
+    .question-number {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f0f1ff;
+      color: #4b56bd;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .card-content {
+      padding: 26px 24px 24px;
+    }
+
+    .section-label {
+      margin: 0 0 10px;
+      color: #818a9c;
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .question {
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      font-weight: 680;
+      letter-spacing: -0.025em;
+      line-height: 1.45;
+    }
+
+    .answer {
+      margin-top: 26px;
+      padding: 20px;
+      border: 1px solid #e5e8f0;
+      border-radius: 13px;
+      background: #fafbfe;
+    }
+
+    .answer h3 {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+    }
+
+    .answer ul,
+    .answer ol {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding-left: 21px;
+      color: #475467;
+      line-height: 1.55;
+    }
+
+    .answer li::marker {
+      color: #6673df;
+      font-weight: 700;
+    }
+
+    .answer p {
+      margin: 0;
+      color: #475467;
+      line-height: 1.65;
+    }
+
+    .answer p + p {
+      margin-top: 12px;
+    }
+
+    .example {
+      margin-top: 14px !important;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #f0f2f8;
+      color: #344054 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      white-space: pre-wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #475467;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border: 1px solid #e3e7ef;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f2f8;
+      color: #344054;
+      font-weight: 700;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    .hint {
+      margin: 0;
+      color: #818a9c;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #5967d9;
+      color: #fff;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 140ms ease, transform 140ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: #4855c3;
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 32px 14px;
+      }
+
+      .card-header,
+      .card-content,
+      .card-footer {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      .answer {
+        padding: 16px;
+      }
+
+      .card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .path-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .path-card {
+        min-height: 0;
+      }
+
+      .back-button {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Study mode</p>
+    <h1>AI &amp; ML learning path</h1>
+    <p class="intro">Eight simple steps to explore the topics. Pick one to practice questions and review the expected answers.</p>
+
+    <section id="overview">
+      <h2 class="overview-heading">Your study roadmap</h2>
+      <p class="overview-description">Start with the foundations, then move toward RAG, orchestration, evaluation, and agents.</p>
+      <div class="path-grid" id="path-grid"></div>
+    </section>
+
+    <section id="practice" hidden>
+      <div class="practice-toolbar">
+        <button id="back-button" class="back-button" type="button">← All topics</button>
+      </div>
+      <section class="card" aria-live="polite" aria-atomic="true">
+        <header class="card-header">
+          <div>
+            <h2 class="topic-name" id="topic-name"></h2>
+            <p class="topic-module" id="topic-module"></p>
+          </div>
+          <span class="question-number" id="question-number"></span>
+        </header>
+        <div class="card-content">
+          <p class="section-label">Question</p>
+          <p class="question" id="question"></p>
+          <section class="answer" aria-labelledby="answer-heading">
+            <h3 id="answer-heading">Expected answer</h3>
+            <div id="answer-content"></div>
+          </section>
+        </div>
+        <footer class="card-footer">
+          <p class="hint">Next shows a random question from this learning path.</p>
+          <button id="next-button" type="button">Next question <span aria-hidden="true">→</span></button>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const topics = [
+      {
+        title: "LangGraph – Intermediate Level",
+        questions: [
+          {
+            id: "Q1",
+            question: "Suppose you are building a RAG chatbot. Sometimes retrieved documents are irrelevant. How would you design a LangGraph workflow to handle this?",
+            answer: { type: "list", items: [
+              "Create a retrieval node to fetch documents.",
+              "Add a grading node to evaluate document relevance.",
+              "Use conditional edges to check retrieval quality.",
+              "If documents are relevant, generate an answer.",
+              "If irrelevant, rewrite the query and retrieve again.",
+              "Add a retry limit to prevent infinite loops."
+            ] }
+          },
+          {
+            id: "Q2",
+            question: "How would you maintain conversation history across multiple user interactions in LangGraph?",
+            answer: { type: "list", items: [
+              "Maintain messages in graph state.",
+              "Use a checkpointer to persist state.",
+              "Associate conversations with unique thread IDs.",
+              "Retrieve previous state when a user continues the conversation.",
+              "Manage message history to avoid exceeding the LLM context window."
+            ] }
+          },
+          {
+            id: "Q3",
+            question: "What would happen if one node in a LangGraph workflow fails? How would you handle it?",
+            answer: { type: "list", items: [
+              "Implement exception handling.",
+              "Add retry mechanisms for temporary failures.",
+              "Use checkpointing to preserve workflow state.",
+              "Route failures to an error-handling node.",
+              "Log errors for debugging.",
+              "Set retry limits and fallback strategies."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "You need an AI agent to execute a database update, but only after administrator approval. How would you design this in LangGraph?",
+            answer: { type: "list", items: [
+              "User submits a request.",
+              "LLM interprets the request.",
+              "A node prepares the database operation.",
+              "Workflow pauses using human-in-the-loop interrupts.",
+              "Administrator reviews the operation.",
+              "If approved, execution continues.",
+              "If rejected, the workflow returns an appropriate response."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "LLM-as-a-Judge – Intermediate Level",
+        questions: [
+          {
+            id: "Q1",
+            question: "Your LLM judge gives a score of 5/5 to an incorrect answer. How would you improve the evaluation system?",
+            answer: { type: "list", items: [
+              "Improve the evaluation rubric.",
+              "Provide reference answers or supporting context.",
+              "Use explicit scoring criteria.",
+              "Include negative examples.",
+              "Compare against human-labeled evaluations.",
+              "Use another judge model if necessary."
+            ] }
+          },
+          {
+            id: "Q2",
+            question: "How would you compare two different LLM models using pairwise evaluation?",
+            answer: { type: "list", ordered: true, items: [
+              "Prepare a fixed evaluation dataset.",
+              "Generate answers using both models.",
+              "Pass both answers to an independent judge.",
+              "Ask the judge to compare correctness, relevance, and completeness.",
+              "Randomize answer order to reduce position bias.",
+              "Calculate win rate and tie rate.",
+              "Validate results with human evaluation."
+            ] }
+          },
+          {
+            id: "Q3",
+            question: "Suppose an LLM judge consistently prefers longer answers. How would you identify and solve this problem?",
+            answer: { type: "list", items: [
+              "Identify verbosity bias.",
+              "Test short and long answers with equivalent correctness.",
+              "Add conciseness to the rubric.",
+              "Explicitly instruct the judge to prioritize accuracy.",
+              "Compare judge decisions against human ratings."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "You have 50 human-labeled examples. How would you determine whether your LLM judge is reliable?",
+            answer: { type: "list", items: [
+              "Evaluate the same examples using the LLM judge.",
+              "Compare human and LLM scores.",
+              "Calculate correlation for numerical scores.",
+              "Use Cohen's Kappa for categorical agreement.",
+              "Analyze disagreements.",
+              "Improve the rubric and prompt.",
+              "Retest using held-out examples if available."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "RAG Evaluation – Intermediate Level",
+        questions: [
+          {
+            id: "Q1",
+            question: "Your RAG system retrieves the correct documents but still generates incorrect answers. What could be the problem?",
+            answer: { type: "list", items: [
+              "Poor prompt design.",
+              "Context truncation.",
+              "Incorrect context interpretation.",
+              "LLM hallucination.",
+              "Conflicting retrieved documents.",
+              "Poor generation model."
+            ], note: "Solutions include better context formatting, grounded prompting, answer validation, and reranking." }
+          },
+          {
+            id: "Q2",
+            question: "What is the difference between Recall@K and Precision@K in retrieval systems?",
+            answer: { type: "list", items: [
+              "Precision@K: How many of the top K retrieved documents are relevant?",
+              "Recall@K: How many of all relevant documents were successfully retrieved in the top K?"
+            ], note: "Example: There are 10 relevant documents in the database. The retriever returns 5 documents, of which 4 are relevant.", example: "Precision@5 = 4/5 = 0.8\nRecall@5 = 4/10 = 0.4" }
+          },
+          {
+            id: "Q3",
+            question: "Your RAG chatbot retrieves 20 documents, but the LLM has a limited context window. How would you optimize the retrieved context?",
+            answer: { type: "list", items: [
+              "Apply reranking.",
+              "Remove duplicate chunks.",
+              "Filter irrelevant documents.",
+              "Optimize chunk size.",
+              "Use metadata filtering.",
+              "Select the most relevant documents.",
+              "Summarize context when appropriate."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "How would you identify whether a problem is caused by retrieval or generation?",
+            answer: { type: "table", headers: ["Observation", "Possible problem"], rows: [
+              ["Relevant documents are missing", "Retrieval"],
+              ["Irrelevant documents are returned", "Retrieval"],
+              ["Correct context, incorrect answer", "Generation"],
+              ["Correct answer but unsupported by context", "Faithfulness"],
+              ["Answer doesn't address the question", "Answer relevance"]
+            ] }
+          }
+        ]
+      },
+      {
+        title: "Knowledge Graph – Intermediate Level",
+        questions: [
+          {
+            id: "Q1",
+            question: "What is the difference between a traditional relational database and a Knowledge Graph?",
+            answer: { type: "table", headers: ["Relational Database", "Knowledge Graph"], rows: [
+              ["Stores data in tables", "Stores entities and relationships"],
+              ["Uses rows and columns", "Uses nodes and edges"],
+              ["Uses SQL and joins", "Uses graph queries such as Cypher"],
+              ["Relationships are represented through keys", "Relationships are explicitly represented as edges"]
+            ] }
+          },
+          {
+            id: "Q2",
+            question: "Imagine you have company documents containing information about employees, departments, projects, and technologies. How would you convert this information into a Knowledge Graph?",
+            answer: { type: "list", ordered: true, items: [
+              "Extract information from documents.",
+              "Identify entities such as employees, projects, and technologies.",
+              "Extract relationships.",
+              "Define entity types and relationship types.",
+              "Create nodes and edges.",
+              "Store the graph in Neo4j.",
+              "Validate relationships and remove duplicates."
+            ], example: "(Biwas)-[:WORKS_FOR]->(Company)\n(Company)-[:WORKS_ON]->(Project)\n(Project)-[:USES]->(Kubernetes)" }
+          },
+          {
+            id: "Q3",
+            question: "What is the difference between Vector RAG and Graph RAG?",
+            answer: { type: "table", headers: ["Vector RAG", "Graph RAG"], rows: [
+              ["Retrieves semantically similar chunks", "Retrieves entities and relationships"],
+              ["Uses embeddings", "Uses graph structure"],
+              ["Good for document similarity", "Good for connected information"],
+              ["Can struggle with multi-hop relationships", "Can traverse multi-hop relationships"]
+            ], note: "Example question: Which projects use Kubernetes and belong to the fintech department? Vector RAG may retrieve relevant paragraphs, while Graph RAG can traverse relationships between projects, technologies, and departments." }
+          },
+          {
+            id: "Q4",
+            question: "Suppose the same employee appears in 10 different documents with slightly different names. How would you prevent duplicate entities in your Knowledge Graph?",
+            answer: { type: "list", items: [
+              "Entity resolution.",
+              "Name normalization.",
+              "Compare unique identifiers such as employee IDs.",
+              "Similarity matching.",
+              "Use LLM-assisted entity matching where appropriate.",
+              "Merge duplicate entities after validation."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "CrewAI – Intermediate Level",
+        questions: [
+          {
+            id: "Q1",
+            question: "You have a research agent, analyst agent, and writer agent. How would you ensure the writer only receives validated research?",
+            answer: { type: "list", items: [
+              "Define separate tasks.",
+              "Research agent collects information.",
+              "Analyst agent validates sources and findings.",
+              "Writer agent receives the validated output.",
+              "Add output validation before passing data between agents."
+            ] }
+          },
+          {
+            id: "Q2",
+            question: "When would you use a hierarchical process instead of a sequential process in CrewAI?",
+            answer: { type: "list", items: [
+              "Use hierarchical execution when tasks require dynamic delegation.",
+              "Use it when a manager agent needs to coordinate multiple agents.",
+              "Use it when the workflow has different subtasks.",
+              "Use it when agents may need to collaborate based on intermediate results.",
+              "Use sequential execution when tasks follow a predictable order."
+            ] }
+          },
+          {
+            id: "Q3",
+            question: "Suppose two agents use the same external API, but the API fails. How would you handle this?",
+            answer: { type: "list", items: [
+              "Centralize tool configuration where appropriate.",
+              "Implement timeout handling.",
+              "Retry temporary failures with exponential backoff.",
+              "Add rate limiting.",
+              "Provide fallback mechanisms.",
+              "Log API errors."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "How would you prevent agents from generating unstructured or inconsistent outputs?",
+            answer: { type: "list", items: [
+              "Define expected output formats.",
+              "Use Pydantic schemas.",
+              "Validate outputs.",
+              "Add retry and correction mechanisms.",
+              "Use structured task descriptions.",
+              "Ensure downstream agents receive validated outputs."
+            ] }
+          },
+          {
+            id: "Q5",
+            question: "What is Agentic AI, and how is it different from a normal LLM application?",
+            answer: { type: "paragraph", text: "A normal LLM application generally receives input and generates a response. An Agentic AI system can decide what steps are needed, call tools, retrieve information, execute tasks, and use results to determine the next action." }
+          },
+          {
+            id: "Q6",
+            question: "Explain supervisor and sub-agent architecture.",
+            answer: { type: "paragraph", text: "A supervisor agent receives the user request, breaks it into tasks, and delegates work to specialized sub-agents. Each sub-agent performs a specific task and returns its result to the supervisor, which combines the results." }
+          },
+          {
+            id: "Q7",
+            question: "How would you design a CrewAI workflow for a request that needs planning, research, and a final response?",
+            answer: { type: "list", items: [
+              "Assign clear roles, such as planner, researcher, and writer.",
+              "Break the request into tasks and define task dependencies.",
+              "Specify each task's inputs, expected output, and allowed tools.",
+              "Validate research before passing it to the writer.",
+              "Review the final response and escalate uncertain or high-impact results."
+            ] }
+          },
+          {
+            id: "Q8",
+            question: "How would you prevent a CrewAI agent from using tools or accessing data outside its role?",
+            answer: { type: "list", items: [
+              "Give each agent only the tools it needs.",
+              "Enforce permissions in the tool or backend, not only in the prompt.",
+              "Scope credentials and data access to the user or task.",
+              "Validate tool arguments and log tool calls.",
+              "Require human approval for sensitive or destructive actions."
+            ] }
+          },
+          {
+            id: "Q9",
+            question: "When should you use multiple specialized agents instead of one agent?",
+            answer: { type: "list", items: [
+              "Use multiple agents when subtasks need distinct expertise or can be performed independently.",
+              "Parallelize work when it reduces overall time without losing needed context.",
+              "Prefer one agent for simple or linear tasks to reduce coordination, latency, and cost.",
+              "Compare reliability, latency, and cost before adding more agents."
+            ] }
+          },
+          {
+            id: "Q10",
+            question: "How should a multi-agent system handle conflicting results from two agents?",
+            answer: { type: "list", items: [
+              "Keep the evidence and sources behind each result.",
+              "Compare the results against shared criteria and authoritative sources.",
+              "Ask a supervisor or reviewer to investigate the disagreement.",
+              "Request more information or escalate to a human if the conflict remains.",
+              "Do not present an unresolved disagreement as a certain answer."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "LangGraph vs CrewAI – Architecture Decisions",
+        questions: [
+          {
+            id: "Q1",
+            question: "You are building an AI application that requires five agents, conditional routing, persistent state, and human approval. Which framework would you choose? Why?",
+            answer: { type: "paragraph", text: "LangGraph is a strong choice when fine-grained control over state, routing, persistence, and human approval is important. CrewAI could also be integrated for specialized agent collaboration." }
+          },
+          {
+            id: "Q2",
+            question: "Can a LangGraph node execute a CrewAI workflow? Explain how.",
+            answer: { type: "list", items: [
+              "Yes. Define a LangGraph node.",
+              "Inside the node, invoke a CrewAI crew.",
+              "Pass the required input.",
+              "Receive the crew's output.",
+              "Update LangGraph state.",
+              "Continue execution through the graph."
+            ] }
+          },
+          {
+            id: "Q3",
+            question: "Your application has a complex workflow with multiple retry paths. Why might LangGraph be a better choice?",
+            answer: { type: "list", items: [
+              "Conditional edges.",
+              "Cyclic execution.",
+              "Centralized state management.",
+              "Checkpointing.",
+              "Human-in-the-loop support.",
+              "Fine-grained control over workflow transitions."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "CI/CD and Evaluation – Intermediate Level",
+        questions: [
+          {
+            id: "Q1",
+            question: "How would you prevent a new LLM prompt from reducing the quality of your production application?",
+            answer: { type: "list", items: [
+              "Maintain a baseline evaluation dataset.",
+              "Run automated evaluation after prompt changes.",
+              "Compare old and new scores.",
+              "Define minimum quality thresholds.",
+              "Block deployment when regression occurs."
+            ] }
+          },
+          {
+            id: "Q2",
+            question: "How would you store and compare evaluation results across different model versions?",
+            answer: { type: "list", items: [
+              "Store evaluation results in a database or experiment-tracking system.",
+              "Record model version, prompt version, dataset version, and evaluation scores.",
+              "Compare metrics across runs.",
+              "Track latency and token usage.",
+              "Generate evaluation reports."
+            ] }
+          },
+          {
+            id: "Q3",
+            question: "Your application achieves 95% accuracy in testing but performs poorly in production. What might be the reasons?",
+            answer: { type: "list", items: [
+              "Evaluation dataset is not representative.",
+              "Production questions differ from test questions.",
+              "Retrieval data is outdated.",
+              "Prompt injection or unexpected inputs.",
+              "Distribution shift.",
+              "Model or configuration differences.",
+              "Evaluation metrics do not capture real user satisfaction."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "How would you integrate an LLM evaluation system with GitHub Actions?",
+            answer: { type: "list", ordered: true, items: [
+              "Developer pushes code.",
+              "GitHub Actions starts the CI pipeline.",
+              "Run unit and integration tests.",
+              "Execute a fixed LLM evaluation dataset.",
+              "Calculate evaluation metrics.",
+              "Compare scores against the baseline.",
+              "Fail the pipeline if thresholds are violated.",
+              "Allow deployment if all checks pass."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "RAG Fundamentals – Why Do We Need RAG?",
+        questions: [
+          {
+            id: "Q1",
+            question: "Why do we need RAG when we already have powerful LLMs like GPT or Claude?",
+            answer: { type: "paragraph", text: "LLMs are trained on large datasets, but they may not have access to our private company documents or latest information. RAG connects an LLM with external knowledge sources, such as PDFs, DOCX files, databases, and internal documentation. It provides updated, context-specific answers without retraining the LLM." }
+          },
+          {
+            id: "Q2",
+            question: "Can we directly upload a company document to an LLM and ask questions? Why do we need RAG?",
+            answer: { type: "paragraph", text: "Yes, we can upload documents directly to some LLMs and ask questions. However, this can become expensive and inefficient with thousands of documents or frequently updated information. RAG retrieves only relevant information instead of sending the entire document collection to the LLM every time." }
+          },
+          {
+            id: "Q3",
+            question: "What are the main limitations of using an LLM without RAG?",
+            answer: { type: "list", items: [
+              "It may not know internal company information.",
+              "It may provide outdated information.",
+              "It can generate incorrect or hallucinated answers.",
+              "It has a limited context window.",
+              "Providing large amounts of information repeatedly can increase token costs."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "Does RAG require training or fine-tuning an LLM?",
+            answer: { type: "paragraph", text: "No. RAG generally does not require fine-tuning. It retrieves relevant information from an external knowledge source and provides that information to an existing LLM as context." }
+          },
+          {
+            id: "Q5",
+            question: "What happens if the answer is not available in the documents provided to RAG?",
+            answer: { type: "paragraph", text: "The system should recognize that the retrieved information is insufficient and tell the user that it cannot find the answer in the available documents rather than generating an unsupported answer." }
+          },
+          {
+            id: "Q6",
+            question: "What is the difference between a traditional chatbot, a RAG-based chatbot, and an Agentic AI system?",
+            answer: { type: "list", items: [
+              "Traditional chatbot: Responds mainly from the model's existing knowledge and conversation context.",
+              "RAG chatbot: Retrieves relevant external information and uses it to generate grounded responses.",
+              "Agentic AI: Can reason through a workflow, select tools, perform actions, and coordinate multiple steps toward a goal."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "Complete RAG Workflow",
+        questions: [
+          {
+            id: "Q6",
+            question: "Explain the complete RAG pipeline from document upload to the final answer.",
+            answer: { type: "list", ordered: true, items: [
+              "Document ingestion: User uploads a PDF or DOCX.",
+              "Extract text from the document.",
+              "Clean and preprocess the extracted text.",
+              "Split the text into smaller chunks.",
+              "Generate embeddings for each chunk.",
+              "Store embeddings, text, and metadata in a vector database.",
+              "User query: User submits a question.",
+              "Convert the question into an embedding.",
+              "Search the vector database for similar chunks.",
+              "Retrieve the most relevant information.",
+              "Add retrieved information to the LLM prompt.",
+              "LLM generates the final response."
+            ] }
+          },
+          {
+            id: "Q7",
+            question: "What is the difference between document ingestion and query processing?",
+            answer: { type: "paragraph", text: "Document ingestion prepares and stores information so it can be searched later. Query processing happens when a user asks a question. The system searches stored information, retrieves relevant content, and sends it to the LLM to generate an answer." }
+          },
+          {
+            id: "Q8",
+            question: "Why do we generate embeddings during document ingestion?",
+            answer: { type: "paragraph", text: "We generate embeddings to convert document chunks into numerical vectors. These vectors allow the system to search for information based on semantic meaning rather than only matching exact words." }
+          },
+          {
+            id: "Q9",
+            question: "Why do we need to store the original text along with embeddings?",
+            answer: { type: "paragraph", text: "Embeddings are numerical representations and are not directly readable by users. We need the original text to retrieve the actual document content and provide it to the LLM as context. We also store metadata such as document name, page number, and document ID for citations." }
+          },
+          {
+            id: "Q10",
+            question: "Does the user query also need to be converted into an embedding? Why?",
+            answer: { type: "paragraph", text: "Yes, in a typical vector-search RAG system, the user query is converted into an embedding using the same embedding model used for the documents. This allows us to compare the query vector with stored document vectors and retrieve semantically similar chunks." }
+          }
+        ]
+      },
+      {
+        title: "Chunking Strategies",
+        questions: [
+          {
+            id: "Q11",
+            question: "What is chunking, and why is it important in RAG?",
+            answer: { type: "list", items: [
+              "Chunking means splitting large documents into smaller pieces of text.",
+              "Large documents are difficult to process and retrieve efficiently.",
+              "Smaller chunks allow more precise retrieval.",
+              "It helps manage LLM context limitations.",
+              "It reduces unnecessary information sent to the LLM."
+            ] }
+          },
+          {
+            id: "Q12",
+            question: "What are the different types of chunking strategies?",
+            answer: { type: "list", ordered: true, items: [
+              "Fixed-size chunking.",
+              "Recursive chunking.",
+              "Semantic chunking.",
+              "Structure-aware chunking."
+            ], note: "Each strategy splits documents differently depending on their content and structure." }
+          },
+          {
+            id: "Q13",
+            question: "What is fixed-size chunking?",
+            answer: { type: "paragraph", text: "Fixed-size chunking splits text into chunks based on a predefined size, such as 500 tokens or 1,000 characters. For example, a 5,000-token document can be divided into ten chunks of 500 tokens each. It is simple to implement but may split sentences or important information in the middle." }
+          },
+          {
+            id: "Q14",
+            question: "What is recursive chunking?",
+            answer: { type: "list", items: [
+              "Recursive chunking tries to split text using different separators while preserving document structure as much as possible.",
+              "First, split by paragraphs.",
+              "If paragraphs are too large, split by sentences.",
+              "If sentences are too large, split by words.",
+              "It is generally more context-friendly than blindly splitting text at fixed positions."
+            ] }
+          },
+          {
+            id: "Q15",
+            question: "What is semantic chunking?",
+            answer: { type: "paragraph", text: "Semantic chunking splits text based on meaning rather than a fixed number of characters or tokens. It tries to keep related sentences or paragraphs together and starts a new chunk when the topic or meaning changes. For example, information about employee leave policies should ideally stay together instead of being mixed with salary policies." }
+          },
+          {
+            id: "Q16",
+            question: "What is structure-aware chunking?",
+            answer: { type: "list", items: [
+              "Structure-aware chunking uses the document's existing structure to split information.",
+              "Headings and subheadings.",
+              "Paragraphs.",
+              "Tables.",
+              "Sections.",
+              "Bullet points."
+            ], note: "It is especially useful for enterprise documents, technical manuals, and policy documents." }
+          },
+          {
+            id: "Q17",
+            question: "Which chunking strategy would you choose for a company policy document, and why?",
+            answer: { type: "paragraph", text: "I would prefer structure-aware or recursive chunking because company policy documents usually contain headings, sections, paragraphs, and tables. These approaches help preserve the relationship between related information." }
+          },
+          {
+            id: "Q18",
+            question: "What happens if the chunk size is too small or too large?",
+            answer: { type: "list", items: [
+              "Too small: Important context may be separated, and the retrieved information may be incomplete.",
+              "Too large: Retrieval may include unnecessary information, consume more tokens, and reduce precision.",
+              "Experiment with different chunk sizes based on document type and retrieval quality."
+            ] }
+          },
+          {
+            id: "Q19",
+            question: "What is chunk overlap? Give an example.",
+            answer: { type: "paragraph", text: "Chunk overlap means repeating a small portion of text from one chunk in the next chunk. For example, Chunk 1 uses tokens 1–500, Chunk 2 uses 451–950, and Chunk 3 uses 901–1400; each consecutive chunk shares 50 tokens. It helps preserve context when important information is located near chunk boundaries." }
+          },
+          {
+            id: "Q20",
+            question: "Can too much chunk overlap negatively affect RAG performance?",
+            answer: { type: "paragraph", text: "Yes. Excessive overlap creates duplicate information, increases storage requirements and embedding costs, and may cause the retriever to return similar chunks repeatedly." }
+          }
+        ]
+      },
+      {
+        title: "Embeddings and Vector Search",
+        questions: [
+          {
+            id: "Q21",
+            question: "What is an embedding model, and what does it do?",
+            answer: { type: "paragraph", text: "An embedding model converts text into numerical vectors. These vectors represent the semantic meaning of the text and allow us to compare documents and user queries based on similarity." }
+          },
+          {
+            id: "Q22",
+            question: "What is the difference between an LLM and an embedding model?",
+            answer: { type: "paragraph", text: "An embedding model converts text into numerical vectors for searching and comparing information. An LLM understands the provided context and generates human-readable responses. In RAG, the embedding model helps find relevant information, while the LLM generates the final answer." }
+          },
+          {
+            id: "Q23",
+            question: "What is cosine similarity in vector search?",
+            answer: { type: "paragraph", text: "Cosine similarity measures how similar two vectors are by calculating the angle between them. It helps determine how closely a document chunk matches the meaning of a user's question." }
+          },
+          {
+            id: "Q24",
+            question: "What is a vector database, and why do we use it?",
+            answer: { type: "paragraph", text: "A vector database stores embeddings and allows us to search for similar vectors efficiently. It helps retrieve relevant document chunks based on user queries. Examples include ChromaDB, Qdrant, Pinecone, and FAISS." }
+          },
+          {
+            id: "Q25",
+            question: "What is the difference between keyword search and vector search?",
+            answer: { type: "paragraph", text: "Keyword search finds exact matching words. Vector search finds semantically similar information even when the wording is different. For example, searching “How to reset my password?” could retrieve “Steps to recover your account credentials” through vector search." }
+          }
+        ]
+      },
+      {
+        title: "Retrieval, Re-ranking and Generation",
+        questions: [
+          {
+            id: "Q26",
+            question: "What happens after the relevant chunks are retrieved from the vector database?",
+            answer: { type: "paragraph", text: "The retrieved chunks are added to a prompt along with the user's question and system instructions. The LLM uses this context to generate the final response." }
+          },
+          {
+            id: "Q27",
+            question: "What is hybrid search?",
+            answer: { type: "paragraph", text: "Hybrid search combines keyword search and vector search. It helps retrieve information using both exact keyword matching and semantic similarity." }
+          },
+          {
+            id: "Q28",
+            question: "What is re-ranking in RAG?",
+            answer: { type: "paragraph", text: "Re-ranking means sorting the initially retrieved chunks again based on their relevance to the user's question. For example, the vector database retrieves 10 chunks, and a re-ranking model selects the five most relevant chunks before sending them to the LLM." }
+          },
+          {
+            id: "Q29",
+            question: "How does RAG reduce hallucinations?",
+            answer: { type: "paragraph", text: "RAG provides external information as context to the LLM. The LLM can use this information to generate more accurate answers rather than relying entirely on its training knowledge. However, RAG reduces hallucinations; it does not completely eliminate them." }
+          },
+          {
+            id: "Q30",
+            question: "Why do we need citations or source references in RAG?",
+            answer: { type: "paragraph", text: "Citations help users verify where an answer came from. For example, an answer could include the document name, page number, or section from which the information was retrieved." }
+          }
+        ]
+      },
+      {
+        title: "Practical RAG Scenarios",
+        questions: [
+          {
+            id: "Q31",
+            question: "You uploaded 100 PDF documents, but when a user asks a question, the chatbot retrieves irrelevant information. What would you check?",
+            answer: { type: "list", items: [
+              "Whether the PDF text was extracted correctly.",
+              "Whether chunking was appropriate.",
+              "Whether embeddings were generated correctly.",
+              "Whether the correct embedding model was used.",
+              "Whether vector similarity search is returning relevant chunks.",
+              "Whether hybrid search or re-ranking could improve results."
+            ] }
+          },
+          {
+            id: "Q32",
+            question: "Suppose a user asks a question whose answer is spread across two different chunks. How would you handle it?",
+            answer: { type: "list", items: [
+              "Use chunk overlap to preserve some context between chunks.",
+              "Retrieve multiple relevant chunks and combine them before sending them to the LLM.",
+              "For complex questions, use query expansion or more advanced retrieval techniques."
+            ] }
+          },
+          {
+            id: "Q33",
+            question: "Your application retrieves the correct document, but the LLM still provides an incorrect answer. What could be the reason?",
+            answer: { type: "list", items: [
+              "The retrieved context is incomplete.",
+              "The prompt is unclear.",
+              "The LLM is ignoring the provided context.",
+              "Too much irrelevant information is included.",
+              "The model is hallucinating."
+            ], note: "Inspect the actual prompt and retrieved context before changing the model." }
+          },
+          {
+            id: "Q34",
+            question: "If you upload a new version of an existing document, how would you update the RAG system?",
+            answer: { type: "paragraph", text: "Identify the old document version, remove or deactivate its existing chunks, extract and process the new document, generate new embeddings, and store the updated chunks. Also maintain document version metadata to avoid retrieving outdated information." }
+          },
+          {
+            id: "Q35",
+            question: "How do you reduce hallucinations in a RAG application?",
+            answer: { type: "list", items: [
+              "Improve retrieval quality.",
+              "Use reranking.",
+              "Provide relevant context.",
+              "Instruct the model to answer only from provided sources.",
+              "Return an uncertainty response when evidence is insufficient.",
+              "Evaluate responses against a golden dataset.",
+              "Include source citations."
+            ] }
+          },
+          {
+            id: "Q36",
+            question: "We are building an internal AI assistant where employees can upload company documents. How would you ensure confidential documents are not exposed to unauthorized users?",
+            answer: { type: "list", items: [
+              "Use authentication and authorization.",
+              "Enforce tenant isolation and document-level permissions.",
+              "Use secure storage and encryption.",
+              "Mask personally identifiable information where appropriate.",
+              "Apply permission filters during retrieval.",
+              "Protect against prompt injection.",
+              "Keep audit trails."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "Machine Learning Fundamentals",
+        questions: [
+          {
+            id: "Q1",
+            question: "What is the difference between features and labels in machine learning?",
+            answer: { type: "list", items: [
+              "Features are input variables used to train a model.",
+              "Labels are the target values the model tries to predict."
+            ] }
+          },
+          {
+            id: "Q2",
+            question: "What is the difference between supervised and unsupervised learning? Give one example of each.",
+            answer: { type: "list", items: [
+              "Supervised learning uses labeled data (e.g., spam detection).",
+              "Unsupervised learning uses unlabeled data (e.g., customer segmentation)."
+            ] }
+          },
+          {
+            id: "Q3",
+            question: "What is the difference between classification and regression?",
+            answer: { type: "list", items: [
+              "Classification predicts categories or classes.",
+              "Regression predicts continuous numerical values."
+            ] }
+          },
+          {
+            id: "Q4",
+            question: "What is overfitting, and how can you prevent it?",
+            answer: { type: "list", items: [
+              "Overfitting happens when a model performs well on training data but poorly on unseen data.",
+              "Prevention: cross-validation, regularization, pruning, reducing model complexity, and more training data."
+            ] }
+          },
+          {
+            id: "Q5",
+            question: "Why do we split a dataset into training and testing sets? What is cross-validation?",
+            answer: { type: "list", items: [
+              "Training data is used to train the model.",
+              "Testing data evaluates performance on unseen data.",
+              "Cross-validation evaluates the model across multiple data splits."
+            ] }
+          },
+          {
+            id: "Q6",
+            question: "What is PCA, and why is it used in machine learning?",
+            answer: { type: "list", items: [
+              "PCA stands for Principal Component Analysis.",
+              "It reduces the number of dimensions while retaining as much variance as possible."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "Scikit-learn and Classification",
+        questions: [
+          {
+            id: "Q7",
+            question: "What is a Pipeline in scikit-learn, and why is it useful?",
+            answer: { type: "list", items: [
+              "It combines preprocessing and model training into one workflow.",
+              "It helps maintain consistent preprocessing and avoid data leakage."
+            ] }
+          },
+          {
+            id: "Q8",
+            question: "Suppose your dataset contains numerical and categorical columns. How would you preprocess them?",
+            answer: { type: "list", items: [
+              "Numerical columns: imputation and scaling.",
+              "Categorical columns: imputation and One-Hot Encoding.",
+              "Use ColumnTransformer to apply different transformations."
+            ] }
+          },
+          {
+            id: "Q9",
+            question: "What is GridSearchCV, and when would you use it?",
+            answer: { type: "list", items: [
+              "It searches through different hyperparameter combinations using cross-validation.",
+              "It helps identify suitable model parameters."
+            ] }
+          },
+          {
+            id: "Q10",
+            question: "Explain the difference between Logistic Regression, Random Forest, and Gradient Boosting.",
+            answer: { type: "list", items: [
+              "Logistic Regression: a linear classification algorithm.",
+              "Random Forest: combines multiple decision trees.",
+              "Gradient Boosting: builds models sequentially to correct previous errors."
+            ] }
+          },
+          {
+            id: "Q11",
+            question: "What is the difference between precision and recall?",
+            answer: { type: "list", items: [
+              "Precision measures how many predicted positives are actually positive.",
+              "Recall measures how many actual positives the model correctly identifies."
+            ] }
+          },
+          {
+            id: "Q12",
+            question: "Your model achieves 95% accuracy, but only 5% of customers actually churn. Is this a good model? Why?",
+            answer: { type: "list", items: [
+              "Not necessarily; the model could predict every customer as non-churn.",
+              "Evaluate precision, recall, F1-score, confusion matrix, and ROC-AUC."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "Decision Trees and Churn Modeling",
+        questions: [
+          {
+            id: "Q13",
+            question: "How does a Decision Tree make predictions?",
+            answer: { type: "list", items: [
+              "It splits data based on feature conditions.",
+              "It follows decision branches until reaching a leaf node containing the prediction."
+            ] }
+          },
+          {
+            id: "Q14",
+            question: "What are Gini impurity and entropy in Decision Trees?",
+            answer: { type: "list", items: [
+              "Both measure the impurity or uncertainty of a node.",
+              "They help determine the quality of a split."
+            ] }
+          },
+          {
+            id: "Q15",
+            question: "What is pruning in Decision Trees, and why is it important?",
+            answer: { type: "list", items: [
+              "Pruning removes unnecessary branches.",
+              "It reduces model complexity and helps prevent overfitting."
+            ] }
+          },
+          {
+            id: "Q16",
+            question: "Imagine you are building a customer churn prediction model. What features would you consider important?",
+            answer: { type: "list", items: [
+              "Customer tenure.",
+              "Monthly charges.",
+              "Contract type.",
+              "Payment method.",
+              "Customer support history.",
+              "Service usage."
+            ] }
+          },
+          {
+            id: "Q17",
+            question: "Suppose your churn model predicts that a customer has an 85% probability of leaving. How would you interpret this result?",
+            answer: { type: "list", items: [
+              "The model estimates an 85% probability of churn.",
+              "It does not guarantee the customer will leave.",
+              "The business can use this prediction to prioritize retention activities."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "FastAPI Fundamentals",
+        questions: [
+          {
+            id: "Q18",
+            question: "What is FastAPI, and why would you use it for an ML application?",
+            answer: { type: "list", items: [
+              "FastAPI is a Python web framework for building APIs.",
+              "It allows us to expose trained ML models through HTTP endpoints.",
+              "It supports automatic validation and API documentation."
+            ] }
+          },
+          {
+            id: "Q19",
+            question: "What is the difference between GET and POST requests? Give an example from your Task Tracker project.",
+            answer: { type: "list", items: [
+              "GET retrieves data, such as GET /items.",
+              "POST submits or creates data, such as POST /items."
+            ] }
+          },
+          {
+            id: "Q20",
+            question: "What is the difference between path parameters, query parameters, and request bodies?",
+            answer: { type: "list", items: [
+              "Path: /items/10 – identifies a specific item.",
+              "Query: /items?search=book – filters items.",
+              "Request body: JSON data sent to the API, such as an item title and completion status."
+            ] }
+          },
+          {
+            id: "Q21",
+            question: "What is Pydantic BaseModel, and why did you use it in FastAPI?",
+            answer: { type: "list", items: [
+              "Defines the expected structure of incoming data.",
+              "Performs automatic data validation and type checking.",
+              "Helps generate API documentation."
+            ] }
+          },
+          {
+            id: "Q22",
+            question: "What is Swagger UI, and how can you access it in FastAPI?",
+            answer: { type: "list", items: [
+              "It provides interactive API documentation.",
+              "It can be accessed through /docs.",
+              "Developers can test API endpoints directly from the browser."
+            ] }
+          }
+        ]
+      },
+      {
+        title: "Practical FastAPI and ML Scenarios",
+        questions: [
+          {
+            id: "Q23",
+            question: "In your Task Tracker project, why does data disappear when you restart the FastAPI application? How would you solve this?",
+            answer: { type: "list", items: [
+              "The items are stored in an in-memory list.",
+              "The data is not persistent.",
+              "Use a database such as SQLite or PostgreSQL."
+            ] }
+          },
+          {
+            id: "Q24",
+            question: "How does JavaScript communicate with FastAPI when a user submits a new item through the HTML form?",
+            answer: { type: "list", items: [
+              "JavaScript uses fetch().",
+              "It sends a POST request with JSON data.",
+              "FastAPI validates the request using Pydantic.",
+              "The backend stores the item and returns a response.",
+              "The frontend refreshes the item list using GET."
+            ] }
+          },
+          {
+            id: "Q25",
+            question: "Suppose you have trained a customer churn model and want to make predictions through FastAPI. Explain the complete flow from receiving customer data to returning a prediction.",
+            answer: { type: "list", ordered: true, items: [
+              "Train the ML model using historical customer data.",
+              "Save the trained preprocessing and model pipeline.",
+              "Load the saved pipeline in FastAPI.",
+              "Receive customer information through a POST endpoint.",
+              "Validate the input using Pydantic.",
+              "Pass the data to the model for prediction.",
+              "Return the prediction and probability as JSON."
+            ] }
+          }
+        ]
+      }
+    ];
+
+    const learningPaths = [
+      {
+        title: "ML fundamentals",
+        summary: "Concepts → supervised/unsupervised → scikit-learn → classifiers → decision trees → churn. Includes a small FastAPI/ML serving bonus.",
+        modules: [
+          { topic: "Machine Learning Fundamentals" },
+          { topic: "Scikit-learn and Classification" },
+          { topic: "Decision Trees and Churn Modeling" },
+          { topic: "FastAPI Fundamentals" },
+          { topic: "Practical FastAPI and ML Scenarios" }
+        ]
+      },
+      {
+        title: "LLM foundations with Claude",
+        summary: "Learn what LLMs can do, where they need outside knowledge, and why RAG helps. The current questions cover general LLM basics; Claude-specific questions are not in the source yet.",
+        modules: [
+          { topic: "RAG Fundamentals – Why Do We Need RAG?" }
+        ]
+      },
+      {
+        title: "RAG: chunking, overlap, embeddings",
+        summary: "See how documents are split, how overlap keeps context, and how embeddings represent meaning.",
+        modules: [
+          { topic: "Chunking Strategies" },
+          { topic: "Embeddings and Vector Search", questionIds: ["Q21", "Q22", "Q23"] }
+        ]
+      },
+      {
+        title: "Vector databases + knowledge graphs (Neo4j)",
+        summary: "Explore vector databases, vector search, and how knowledge graphs store connected information.",
+        modules: [
+          { topic: "Embeddings and Vector Search", questionIds: ["Q24", "Q25"] },
+          { topic: "Knowledge Graph – Intermediate Level" }
+        ]
+      },
+      {
+        title: "Context engineering",
+        summary: "Follow RAG from ingestion to answer, then practice improving and checking the context sent to an LLM.",
+        modules: [
+          { topic: "Complete RAG Workflow" },
+          { topic: "RAG Evaluation – Intermediate Level" },
+          { topic: "Retrieval, Re-ranking and Generation" },
+          { topic: "Practical RAG Scenarios" }
+        ]
+      },
+      {
+        title: "LangChain → LangGraph → LangSmith",
+        summary: "Practice workflow state, routing, retries, and human approval. Current questions focus on LangGraph; LangChain and LangSmith questions are not in the source yet.",
+        modules: [
+          { topic: "LangGraph – Intermediate Level" },
+          { topic: "LangGraph vs CrewAI – Architecture Decisions" }
+        ]
+      },
+      {
+        title: "LLM-as-a-judge validation",
+        summary: "Learn how to evaluate model answers, spot judge bias, and check quality across releases.",
+        modules: [
+          { topic: "LLM-as-a-Judge – Intermediate Level" },
+          { topic: "CI/CD and Evaluation – Intermediate Level" }
+        ]
+      },
+      {
+        title: "CrewAI multi-agent systems",
+        summary: "Practice agent roles, supervisor delegation, access control, conflict resolution, and reliable outputs.",
+        modules: [
+          { topic: "CrewAI – Intermediate Level" }
+        ]
+      }
+    ];
+
+    learningPaths.forEach((path) => {
+      path.questions = [];
+      path.modules.forEach((module) => {
+        const sourceTopic = topics.find((topic) => topic.title === module.topic);
+        if (!sourceTopic) {
+          throw new Error(`Missing question topic: ${module.topic}`);
+        }
+
+        const moduleQuestions = module.questionIds
+          ? sourceTopic.questions.filter((question) => module.questionIds.includes(question.id))
+          : sourceTopic.questions;
+        moduleQuestions.forEach((question) => {
+          path.questions.push({ ...question, module: module.topic });
+        });
+      });
+    });
+
+    const overview = document.querySelector("#overview");
+    const practice = document.querySelector("#practice");
+    const pathGrid = document.querySelector("#path-grid");
+    const topicName = document.querySelector("#topic-name");
+    const topicModule = document.querySelector("#topic-module");
+    const questionNumber = document.querySelector("#question-number");
+    const questionText = document.querySelector("#question");
+    const answerContent = document.querySelector("#answer-content");
+    const nextButton = document.querySelector("#next-button");
+    const backButton = document.querySelector("#back-button");
+    let activeTopic = null;
+    let previousQuestionIndex = -1;
+
+    learningPaths.forEach((path, index) => {
+      const card = document.createElement("article");
+      card.className = "path-card";
+      const top = document.createElement("div");
+      top.className = "path-card-top";
+      const step = document.createElement("span");
+      step.className = "path-step";
+      step.textContent = `STEP ${String(index + 1).padStart(2, "0")}`;
+      const count = document.createElement("span");
+      count.className = "path-count";
+      count.textContent = `${path.questions.length} questions`;
+      top.append(step, count);
+
+      const title = document.createElement("h3");
+      title.textContent = path.title;
+      const summary = document.createElement("p");
+      summary.textContent = path.summary;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Practice this topic";
+      button.addEventListener("click", () => {
+        activeTopic = path;
+        previousQuestionIndex = -1;
+        overview.hidden = true;
+        practice.hidden = false;
+        showRandomQuestion();
+      });
+
+      card.append(top, title, summary, button);
+      pathGrid.append(card);
+    });
+
+    function renderAnswer(answer) {
+      answerContent.replaceChildren();
+
+      if (answer.type === "list") {
+        const list = document.createElement(answer.ordered ? "ol" : "ul");
+        answer.items.forEach((item) => {
+          const entry = document.createElement("li");
+          entry.textContent = item;
+          list.append(entry);
+        });
+        answerContent.append(list);
+      } else if (answer.type === "table") {
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-wrap";
+        const table = document.createElement("table");
+        const header = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        answer.headers.forEach((cell) => {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.textContent = cell;
+          headerRow.append(th);
+        });
+        header.append(headerRow);
+        const body = document.createElement("tbody");
+        answer.rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          row.forEach((cell) => {
+            const td = document.createElement("td");
+            td.textContent = cell;
+            tr.append(td);
+          });
+          body.append(tr);
+        });
+        table.append(header, body);
+        wrapper.append(table);
+        answerContent.append(wrapper);
+      } else {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = answer.text;
+        answerContent.append(paragraph);
+      }
+
+      if (answer.note) {
+        const note = document.createElement("p");
+        note.textContent = answer.note;
+        answerContent.append(note);
+      }
+
+      if (answer.example) {
+        const example = document.createElement("p");
+        example.className = "example";
+        example.textContent = answer.example;
+        answerContent.append(example);
+      }
+    }
+
+    function showRandomQuestion() {
+      let nextIndex = Math.floor(Math.random() * activeTopic.questions.length);
+      if (activeTopic.questions.length > 1 && nextIndex === previousQuestionIndex) {
+        nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (activeTopic.questions.length - 1))) % activeTopic.questions.length;
+      }
+
+      previousQuestionIndex = nextIndex;
+      const selected = activeTopic.questions[nextIndex];
+      topicName.textContent = activeTopic.title;
+      topicModule.textContent = selected.module;
+      questionNumber.textContent = `${selected.id} · ${nextIndex + 1} of ${activeTopic.questions.length}`;
+      questionText.textContent = selected.question;
+      renderAnswer(selected.answer);
+    }
+
+    backButton.addEventListener("click", () => {
+      practice.hidden = true;
+      overview.hidden = false;
+    });
+
+    nextButton.addEventListener("click", showRandomQuestion);
+  </script>
+</body>
+</html>
