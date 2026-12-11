@@ -908,6 +908,36 @@ Expected answer:
 
 Authentication, authorization, tenant isolation, document-level permissions, secure storage, encryption, PII masking, retrieval filtering, prompt-injection controls, and audit trails.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Real interview practice
 =======================
 
@@ -976,3 +1006,89 @@ Expected answer flow:
 3. Explain the actions you took, including how you communicated and used evidence.
 4. Share the outcome honestly, including what did not work.
 5. End with what you learned and how it changed your approach.
+
+
+Agentic AI architecture and production systems
+1. Your resume mentions production multi-agent workflows, RAG, MCP integrations, and observability. Can you pick one system you personally shipped and walk me through it? What was the user trying to accomplish, how did the request flow through the system, what parts did you own, and what issues came up after launch?
+
+Expected answer flow:
+1. Start with the user problem, the users, and the success criteria.
+2. Walk through one real request from entry point through orchestration, retrieval or tools, and the final response.
+3. Explain the architecture choices, including why multi-agent orchestration was useful for this case.
+4. Be specific about the components you designed, implemented, or operated.
+5. Describe a production issue using evidence such as traces or metrics, how you resolved it, and the outcome.
+6. Share measured impact and one improvement you would make next.
+
+2. Let's say we wanted to simplify that architecture and remove the agent orchestration framework entirely. What would the simplest non-agent solution look like? What state transitions, guarantees, and failure-handling mechanisms would you still need?
+
+Expected answer flow:
+1. Identify which steps are deterministic and can be implemented as ordinary application code or a fixed workflow.
+2. Draw the minimal sequence of states and transitions needed to complete the user task.
+3. Keep explicit validation, authorization, persistence, and human approval where the business requires them.
+4. Retain timeouts, bounded retries, idempotency for side effects, and recovery from partial failure.
+5. Add observability and tests for each transition, then compare reliability, latency, and cost against the agent design.
+6. Use an agent only where dynamic planning or tool selection provides measurable value.
+
+Data privacy and security
+3. Since you're working with banking data, how are you handling sensitive information like PII? Are you anonymizing or masking that information before sending it to the LLM, or how does that work in your system?
+
+Expected answer flow:
+1. Explain how data is classified and minimize the sensitive data sent to the model.
+2. Describe the actual redaction, masking, or tokenization approach and its limits; do not claim anonymization if data can be re-identified.
+3. Enforce authentication, least-privilege authorization, tenant isolation, and permission checks before retrieval or tool use.
+4. Use approved model endpoints and explain retention, encryption, and provider data-use controls.
+5. Avoid exposing PII in logs and traces; apply retention limits, auditing, and incident procedures.
+6. Ground the design in the applicable policies and regulatory requirements.
+
+LLM fundamentals
+4. Can you walk me through how a decoder-only transformer actually generates a response from a prompt? I'm interested in tokenization, causal attention, the training objective, and what happens during prompt processing versus token generation.
+
+Expected answer flow:
+1. Tokenize the prompt and map tokens to embeddings with positional information.
+2. Process the prompt through transformer layers using causal self-attention, so each position can attend only to earlier positions and itself.
+3. Explain that training commonly minimizes next-token prediction loss over sequences.
+4. During prompt processing, compute hidden states and attention keys and values for the prompt tokens.
+5. At generation time, predict a distribution for the next token, select a token according to the decoding strategy, and append it.
+6. Repeat autoregressively until a stop condition or token limit is reached, reusing cached keys and values.
+
+5. What exactly does the KV cache store? And why wouldn't we just think of it as caching the final answer?
+
+Expected answer flow:
+1. It stores attention keys and values for previously processed tokens, typically for each transformer layer.
+2. When generating the next token, the model reuses those tensors instead of recomputing them for the whole prefix.
+3. This reduces repeated computation and generation latency, at the cost of memory that grows with context length and batch size.
+4. It is not a cached final answer: it is intermediate model state used to continue generation for the current prompt and sequence.
+5. A response cache instead stores completed outputs and can only be reused when a suitable cache key and policy match.
+
+RAG and retrieval troubleshooting
+6. Let's imagine you have an enterprise RAG assistant, and after a document refresh, answer accuracy suddenly drops. You're also seeing some responses citing outdated policies. How would you go about investigating that? How would you isolate where the problem is happening?
+
+Expected answer flow:
+1. Reproduce failures with a fixed set of affected questions and inspect traces, retrieved chunks, metadata, prompt context, and citations.
+2. Check the refresh pipeline for extraction errors, chunking changes, duplicate content, failed upserts, and stale documents that were not deleted.
+3. Verify document versions, effective dates, permissions, and index freshness; ensure outdated policies are filtered or superseded.
+4. Compare retrieval results before and after the refresh to isolate ingestion or retrieval regressions from generation changes.
+5. Evaluate retrieval relevance and answer faithfulness separately on a versioned test set.
+6. Correct the faulty stage, re-index or roll back if needed, and add refresh validation and regression monitoring.
+
+MCP, reliability, and distributed systems
+7. You mentioned MCP integrations, human-in-the-loop execution, and retries. Let's say an agent submits a purchase request through a tool. The downstream service successfully commits the purchase, but your caller times out before getting the response. How would you prevent the agent from submitting that same purchase again?
+
+Expected answer flow:
+1. Assign a stable operation or idempotency key to the purchase and reuse it for every retry of that logical request.
+2. Have the downstream service persist the key and result atomically with the purchase, rejecting or returning the prior result for duplicates.
+3. Persist workflow state so a timeout is treated as an unknown outcome, not proof that the purchase failed.
+4. Query the downstream operation status with the same key before attempting recovery; do not create a new key on retry.
+5. Use bounded retries and reconciliation for ambiguous or partial failures, with human review for high-impact exceptions.
+6. Explain that this provides effectively-once behavior through idempotency and durable state rather than assuming network delivery is exactly once.
+
+Python, FastAPI, and concurrency
+8. Let's talk about Python and FastAPI. Say you're building an endpoint that retrieves context, calls an LLM, and then invokes a tool. You have a 10-second deadline, and suddenly you're getting 100 concurrent requests. How would you design that? Where would you handle concurrency limits, timeouts, and retries?
+
+Expected answer flow:
+1. Use async, non-blocking clients for I/O and set an overall request deadline with smaller time budgets for each stage.
+2. Bound concurrent calls with semaphores or provider-specific limits, connection pools, and backpressure or rate limiting.
+3. Set per-stage timeouts and propagate cancellation when the request deadline is exceeded.
+4. Retry only transient, safe or idempotent operations, with a small limit, backoff, and jitter; do not blindly retry side effects.
+5. Return a clear timeout or overload response and use circuit breakers or fallbacks where appropriate.
+6. Monitor queue time, saturation, latency, errors, and provider limits; load-test and scale based on measured bottlenecks.

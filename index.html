@@ -1600,6 +1600,7 @@
 
     const realInterviewQuestions = [
       {
+        category: "Introduction",
         question: "To start, tell me about yourself and how your experience has led you to AI engineering.",
         answer: { type: "list", ordered: true, items: [
           "Give a brief summary of your current role or professional background.",
@@ -1610,6 +1611,7 @@
         ] }
       },
       {
+        category: "Project deep dive",
         question: "Walk me through an AI or machine-learning project you built. What problem did it solve, and what did you personally own?",
         answer: { type: "list", ordered: true, items: [
           "State the user or business problem and how success was defined.",
@@ -1620,6 +1622,7 @@
         ] }
       },
       {
+        category: "RAG system design",
         question: "Suppose you were building a document Q&A assistant for a company. How would you design the RAG flow from document upload to the final answer?",
         answer: { type: "list", ordered: true, items: [
           "Ingest documents, extract and clean text, then split it into meaningful chunks with metadata.",
@@ -1631,6 +1634,7 @@
         ] }
       },
       {
+        category: "RAG troubleshooting",
         question: "The RAG assistant retrieves relevant documents but still gives incorrect answers. How would you investigate and fix it?",
         answer: { type: "list", ordered: true, items: [
           "Reproduce the issue and inspect the exact query, retrieved chunks, prompt, and generated response.",
@@ -1641,6 +1645,7 @@
         ] }
       },
       {
+        category: "Evaluation",
         question: "How would you evaluate whether this AI assistant is ready for production?",
         answer: { type: "list", ordered: true, items: [
           "Build a representative, versioned test set from real user questions and reviewed expected outcomes.",
@@ -1651,6 +1656,7 @@
         ] }
       },
       {
+        category: "Production deployment",
         question: "What would you consider before deploying an LLM-powered feature to production?",
         answer: { type: "list", ordered: true, items: [
           "Define service boundaries, expected traffic, latency targets, and graceful failure behavior.",
@@ -1661,6 +1667,7 @@
         ] }
       },
       {
+        category: "Behavioral",
         question: "Tell me about a time a technical decision or project did not go as planned. What did you do?",
         answer: { type: "list", ordered: true, items: [
           "Set the context and explain the goal you were working toward.",
@@ -1669,13 +1676,108 @@
           "Share the outcome honestly, including what did not work.",
           "End with what you learned and how it changed your approach."
         ] }
+      },
+      {
+        category: "Agentic AI architecture and production systems",
+        question: "Your resume mentions production multi-agent workflows, RAG, MCP integrations, and observability. Can you pick one system you personally shipped and walk me through it? What was the user trying to accomplish, how did the request flow through the system, what parts did you own, and what issues came up after launch?",
+        answer: { type: "list", ordered: true, items: [
+          "Start with the user problem, the users, and the success criteria.",
+          "Walk through one real request from entry point through orchestration, retrieval or tools, and the final response.",
+          "Explain the architecture choices, including why multi-agent orchestration was useful for this case.",
+          "Be specific about the components you designed, implemented, or operated.",
+          "Describe a production issue using evidence such as traces or metrics, how you resolved it, and the outcome.",
+          "Share measured impact and one improvement you would make next."
+        ] }
+      },
+      {
+        category: "Agentic AI architecture and production systems",
+        question: "Let's say we wanted to simplify that architecture and remove the agent orchestration framework entirely. What would the simplest non-agent solution look like? What state transitions, guarantees, and failure-handling mechanisms would you still need?",
+        answer: { type: "list", ordered: true, items: [
+          "Identify which steps are deterministic and can be implemented as ordinary application code or a fixed workflow.",
+          "Draw the minimal sequence of states and transitions needed to complete the user task.",
+          "Keep explicit validation, authorization, persistence, and human approval where the business requires them.",
+          "Retain timeouts, bounded retries, idempotency for side effects, and recovery from partial failure.",
+          "Add observability and tests for each transition, then compare reliability, latency, and cost against the agent design.",
+          "Use an agent only where dynamic planning or tool selection provides measurable value."
+        ] }
+      },
+      {
+        category: "Data privacy and security",
+        question: "Since you're working with banking data, how are you handling sensitive information like PII? Are you anonymizing or masking that information before sending it to the LLM, or how does that work in your system?",
+        answer: { type: "list", ordered: true, items: [
+          "Explain how data is classified and minimize the sensitive data sent to the model.",
+          "Describe the actual redaction, masking, or tokenization approach and its limits; do not claim anonymization if data can be re-identified.",
+          "Enforce authentication, least-privilege authorization, tenant isolation, and permission checks before retrieval or tool use.",
+          "Use approved model endpoints and explain retention, encryption, and provider data-use controls.",
+          "Avoid exposing PII in logs and traces; apply retention limits, auditing, and incident procedures.",
+          "Ground the design in the applicable policies and regulatory requirements."
+        ] }
+      },
+      {
+        category: "LLM fundamentals",
+        question: "Can you walk me through how a decoder-only transformer actually generates a response from a prompt? I'm interested in tokenization, causal attention, the training objective, and what happens during prompt processing versus token generation.",
+        answer: { type: "list", ordered: true, items: [
+          "Tokenize the prompt and map tokens to embeddings with positional information.",
+          "Process the prompt through transformer layers using causal self-attention, so each position can attend only to earlier positions and itself.",
+          "Explain that training commonly minimizes next-token prediction loss over sequences.",
+          "During prompt processing, compute hidden states and attention keys and values for the prompt tokens.",
+          "At generation time, predict a distribution for the next token, select a token according to the decoding strategy, and append it.",
+          "Repeat autoregressively until a stop condition or token limit is reached, reusing cached keys and values."
+        ] }
+      },
+      {
+        category: "LLM fundamentals",
+        question: "What exactly does the KV cache store? And why wouldn't we just think of it as caching the final answer?",
+        answer: { type: "list", ordered: true, items: [
+          "It stores attention keys and values for previously processed tokens, typically for each transformer layer.",
+          "When generating the next token, the model reuses those tensors instead of recomputing them for the whole prefix.",
+          "This reduces repeated computation and generation latency, at the cost of memory that grows with context length and batch size.",
+          "It is not a cached final answer: it is intermediate model state used to continue generation for the current prompt and sequence.",
+          "A response cache instead stores completed outputs and can only be reused when a suitable cache key and policy match."
+        ] }
+      },
+      {
+        category: "RAG and retrieval troubleshooting",
+        question: "Let's imagine you have an enterprise RAG assistant, and after a document refresh, answer accuracy suddenly drops. You're also seeing some responses citing outdated policies. How would you go about investigating that? How would you isolate where the problem is happening?",
+        answer: { type: "list", ordered: true, items: [
+          "Reproduce failures with a fixed set of affected questions and inspect traces, retrieved chunks, metadata, prompt context, and citations.",
+          "Check the refresh pipeline for extraction errors, chunking changes, duplicate content, failed upserts, and stale documents that were not deleted.",
+          "Verify document versions, effective dates, permissions, and index freshness; ensure outdated policies are filtered or superseded.",
+          "Compare retrieval results before and after the refresh to isolate ingestion or retrieval regressions from generation changes.",
+          "Evaluate retrieval relevance and answer faithfulness separately on a versioned test set.",
+          "Correct the faulty stage, re-index or roll back if needed, and add refresh validation and regression monitoring."
+        ] }
+      },
+      {
+        category: "MCP, reliability, and distributed systems",
+        question: "You mentioned MCP integrations, human-in-the-loop execution, and retries. Let's say an agent submits a purchase request through a tool. The downstream service successfully commits the purchase, but your caller times out before getting the response. How would you prevent the agent from submitting that same purchase again?",
+        answer: { type: "list", ordered: true, items: [
+          "Assign a stable operation or idempotency key to the purchase and reuse it for every retry of that logical request.",
+          "Have the downstream service persist the key and result atomically with the purchase, rejecting or returning the prior result for duplicates.",
+          "Persist workflow state so a timeout is treated as an unknown outcome, not proof that the purchase failed.",
+          "Query the downstream operation status with the same key before attempting recovery; do not create a new key on retry.",
+          "Use bounded retries and reconciliation for ambiguous or partial failures, with human review for high-impact exceptions.",
+          "Explain that this provides effectively-once behavior through idempotency and durable state rather than assuming network delivery is exactly once."
+        ] }
+      },
+      {
+        category: "Python, FastAPI, and concurrency",
+        question: "Let's talk about Python and FastAPI. Say you're building an endpoint that retrieves context, calls an LLM, and then invokes a tool. You have a 10-second deadline, and suddenly you're getting 100 concurrent requests. How would you design that? Where would you handle concurrency limits, timeouts, and retries?",
+        answer: { type: "list", ordered: true, items: [
+          "Use async, non-blocking clients for I/O and set an overall request deadline with smaller time budgets for each stage.",
+          "Bound concurrent calls with semaphores or provider-specific limits, connection pools, and backpressure or rate limiting.",
+          "Set per-stage timeouts and propagate cancellation when the request deadline is exceeded.",
+          "Retry only transient, safe or idempotent operations, with a small limit, backoff, and jitter; do not blindly retry side effects.",
+          "Return a clear timeout or overload response and use circuit breakers or fallbacks where appropriate.",
+          "Monitor queue time, saturation, latency, errors, and provider limits; load-test and scale based on measured bottlenecks."
+        ] }
       }
     ];
 
     function showInterviewQuestion() {
       const selected = realInterviewQuestions[interviewQuestionIndex];
       topicName.textContent = "Real interview";
-      topicModule.textContent = "AI Engineer interview · introduction to production";
+      topicModule.textContent = selected.category;
       questionNumber.textContent = `Question ${interviewQuestionIndex + 1} of ${realInterviewQuestions.length}`;
       questionText.textContent = selected.question;
       renderAnswer(selected.answer);
