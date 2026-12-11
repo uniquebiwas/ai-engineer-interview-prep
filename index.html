@@ -68,6 +68,31 @@
       line-height: 1.55;
     }
 
+    .interview-launch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 28px;
+      padding: 22px;
+      border: 1px solid #e5e8f0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 26px rgba(27, 39, 78, 0.045);
+    }
+
+    .interview-launch h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .interview-launch p {
+      margin: 0;
+      color: #667085;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
     .path-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -360,6 +385,11 @@
         min-height: 0;
       }
 
+      .interview-launch {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
       .back-button {
         width: auto;
       }
@@ -376,6 +406,13 @@
       <h2 class="overview-heading">Your study roadmap</h2>
       <p class="overview-description">Start with the foundations, then move toward RAG, orchestration, evaluation, and agents.</p>
       <div class="path-grid" id="path-grid"></div>
+      <section class="interview-launch" aria-labelledby="interview-heading">
+        <div>
+          <h2 id="interview-heading">Real interview practice</h2>
+          <p>Work through a realistic AI Engineer interview in order, from your introduction to project and production questions.</p>
+        </div>
+        <button id="start-interview-button" type="button">Start interview</button>
+      </section>
     </section>
 
     <section id="practice" hidden>
@@ -1452,6 +1489,8 @@
     const backButton = document.querySelector("#back-button");
     let activeTopic = null;
     let previousQuestionIndex = -1;
+    let interviewMode = false;
+    let interviewQuestionIndex = 0;
 
     learningPaths.forEach((path, index) => {
       const card = document.createElement("article");
@@ -1474,6 +1513,7 @@
       button.type = "button";
       button.textContent = "Practice this topic";
       button.addEventListener("click", () => {
+        interviewMode = false;
         activeTopic = path;
         previousQuestionIndex = -1;
         overview.hidden = true;
@@ -1555,14 +1595,118 @@
       questionNumber.textContent = `${selected.id} · ${nextIndex + 1} of ${activeTopic.questions.length}`;
       questionText.textContent = selected.question;
       renderAnswer(selected.answer);
+      nextButton.innerHTML = "Next question <span aria-hidden=\"true\">→</span>";
     }
+
+    const realInterviewQuestions = [
+      {
+        question: "To start, tell me about yourself and how your experience has led you to AI engineering.",
+        answer: { type: "list", ordered: true, items: [
+          "Give a brief summary of your current role or professional background.",
+          "Connect your relevant experience in software, data, machine learning, or AI to this role.",
+          "Choose one relevant project and explain your personal contribution and its result.",
+          "Close with why this AI Engineer role is a natural next step for you.",
+          "Keep the introduction focused and conversational, usually around 60–90 seconds."
+        ] }
+      },
+      {
+        question: "Walk me through an AI or machine-learning project you built. What problem did it solve, and what did you personally own?",
+        answer: { type: "list", ordered: true, items: [
+          "State the user or business problem and how success was defined.",
+          "Describe the data and the end-to-end solution at a high level.",
+          "Explain your specific responsibilities and one important technical decision.",
+          "Share the result using a metric or concrete outcome; distinguish measured results from estimates.",
+          "Finish with a challenge, what you learned, and what you would improve next."
+        ] }
+      },
+      {
+        question: "Suppose you were building a document Q&A assistant for a company. How would you design the RAG flow from document upload to the final answer?",
+        answer: { type: "list", ordered: true, items: [
+          "Ingest documents, extract and clean text, then split it into meaningful chunks with metadata.",
+          "Create embeddings and store the vectors, text, and access metadata in a searchable index.",
+          "At query time, authenticate the user and apply permission-aware filters before retrieval.",
+          "Retrieve relevant chunks, optionally combine keyword and vector search, then rerank.",
+          "Give the selected context and question to the LLM with instructions to stay grounded and cite sources.",
+          "Return the answer with citations, and say when the available evidence is insufficient."
+        ] }
+      },
+      {
+        question: "The RAG assistant retrieves relevant documents but still gives incorrect answers. How would you investigate and fix it?",
+        answer: { type: "list", ordered: true, items: [
+          "Reproduce the issue and inspect the exact query, retrieved chunks, prompt, and generated response.",
+          "Check whether the evidence is complete, current, correctly ordered, and within the model's context limit.",
+          "If retrieval is at fault, tune chunking, filters, hybrid search, or reranking and measure retrieval quality.",
+          "If generation is at fault, improve context formatting and grounding instructions, and require citations or abstention.",
+          "Test the fix on representative failure cases and a held-out evaluation set before release."
+        ] }
+      },
+      {
+        question: "How would you evaluate whether this AI assistant is ready for production?",
+        answer: { type: "list", ordered: true, items: [
+          "Build a representative, versioned test set from real user questions and reviewed expected outcomes.",
+          "Evaluate retrieval separately with metrics such as Recall@K and relevance, then assess answer correctness and groundedness.",
+          "Include human review for ambiguous or high-impact cases and check safety and access-control behavior.",
+          "Measure latency, failure rate, and cost alongside quality; set release thresholds.",
+          "Run regression checks for every prompt, model, or retrieval change, then monitor production feedback and drift."
+        ] }
+      },
+      {
+        question: "What would you consider before deploying an LLM-powered feature to production?",
+        answer: { type: "list", ordered: true, items: [
+          "Define service boundaries, expected traffic, latency targets, and graceful failure behavior.",
+          "Protect secrets and user data; enforce authorization at retrieval and tool boundaries.",
+          "Add input validation, rate limits, timeouts, retries where safe, and budget controls.",
+          "Log useful traces and metrics without exposing sensitive prompt or document content.",
+          "Roll out gradually, monitor quality and reliability, and keep a rollback path."
+        ] }
+      },
+      {
+        question: "Tell me about a time a technical decision or project did not go as planned. What did you do?",
+        answer: { type: "list", ordered: true, items: [
+          "Set the context and explain the goal you were working toward.",
+          "Describe the specific challenge and your responsibility without blaming others.",
+          "Explain the actions you took, including how you communicated and used evidence.",
+          "Share the outcome honestly, including what did not work.",
+          "End with what you learned and how it changed your approach."
+        ] }
+      }
+    ];
+
+    function showInterviewQuestion() {
+      const selected = realInterviewQuestions[interviewQuestionIndex];
+      topicName.textContent = "Real interview";
+      topicModule.textContent = "AI Engineer interview · introduction to production";
+      questionNumber.textContent = `Question ${interviewQuestionIndex + 1} of ${realInterviewQuestions.length}`;
+      questionText.textContent = selected.question;
+      renderAnswer(selected.answer);
+      nextButton.innerHTML = interviewQuestionIndex === realInterviewQuestions.length - 1
+        ? "Restart interview <span aria-hidden=\"true\">↻</span>"
+        : "Next interview question <span aria-hidden=\"true\">→</span>";
+    }
+
+    document.querySelector("#start-interview-button").addEventListener("click", () => {
+      interviewMode = true;
+      interviewQuestionIndex = 0;
+      overview.hidden = true;
+      practice.hidden = false;
+      showInterviewQuestion();
+    });
 
     backButton.addEventListener("click", () => {
       practice.hidden = true;
       overview.hidden = false;
+      interviewMode = false;
     });
 
-    nextButton.addEventListener("click", showRandomQuestion);
+    nextButton.addEventListener("click", () => {
+      if (!interviewMode) {
+        showRandomQuestion();
+        return;
+      }
+
+      interviewQuestionIndex = (interviewQuestionIndex + 1) % realInterviewQuestions.length;
+      showInterviewQuestion();
+    });
   </script>
 </body>
 </html>

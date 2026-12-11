@@ -907,3 +907,72 @@ A supervisor agent receives the user request, breaks it into tasks, and delegate
 Expected answer:
 
 Authentication, authorization, tenant isolation, document-level permissions, secure storage, encryption, PII masking, retrieval filtering, prompt-injection controls, and audit trails.
+
+Real interview practice
+=======================
+
+These questions follow a typical AI Engineer interview from the opening introduction through project discussion, system design, evaluation, production readiness, and behavioral reflection.
+
+Question 1. To start, tell me about yourself and how your experience has led you to AI engineering.
+
+Expected answer flow:
+1. Give a brief summary of your current role or professional background.
+2. Connect relevant software, data, machine-learning, or AI experience to the role.
+3. Choose one relevant project and explain your personal contribution and its result.
+4. Close with why this AI Engineer role is a natural next step.
+5. Keep it focused and conversational, usually around 60–90 seconds.
+
+Question 2. Walk me through an AI or machine-learning project you built. What problem did it solve, and what did you personally own?
+
+Expected answer flow:
+1. State the user or business problem and how success was defined.
+2. Describe the data and the end-to-end solution at a high level.
+3. Explain your specific responsibilities and one important technical decision.
+4. Share a metric or concrete outcome; distinguish measured results from estimates.
+5. Finish with a challenge, what you learned, and what you would improve next.
+
+Question 3. Suppose you were building a document Q&A assistant for a company. How would you design the RAG flow from document upload to the final answer?
+
+Expected answer flow:
+1. Ingest documents, extract and clean text, then split it into meaningful chunks with metadata.
+2. Create embeddings and store the vectors, text, and access metadata in a searchable index.
+3. At query time, authenticate the user and apply permission-aware filters before retrieval.
+4. Retrieve relevant chunks, optionally combine keyword and vector search, then rerank.
+5. Give the selected context and question to the LLM with instructions to stay grounded and cite sources.
+6. Return the answer with citations, and say when the available evidence is insufficient.
+
+Question 4. The RAG assistant retrieves relevant documents but still gives incorrect answers. How would you investigate and fix it?
+
+Expected answer flow:
+1. Reproduce the issue and inspect the exact query, retrieved chunks, prompt, and generated response.
+2. Check whether the evidence is complete, current, correctly ordered, and within the model's context limit.
+3. If retrieval is at fault, tune chunking, filters, hybrid search, or reranking and measure retrieval quality.
+4. If generation is at fault, improve context formatting and grounding instructions, and require citations or abstention.
+5. Test the fix on representative failure cases and a held-out evaluation set before release.
+
+Question 5. How would you evaluate whether this AI assistant is ready for production?
+
+Expected answer flow:
+1. Build a representative, versioned test set from real user questions and reviewed expected outcomes.
+2. Evaluate retrieval separately with metrics such as Recall@K and relevance, then assess answer correctness and groundedness.
+3. Include human review for ambiguous or high-impact cases and check safety and access-control behavior.
+4. Measure latency, failure rate, and cost alongside quality; set release thresholds.
+5. Run regression checks for every prompt, model, or retrieval change, then monitor production feedback and drift.
+
+Question 6. What would you consider before deploying an LLM-powered feature to production?
+
+Expected answer flow:
+1. Define service boundaries, expected traffic, latency targets, and graceful failure behavior.
+2. Protect secrets and user data; enforce authorization at retrieval and tool boundaries.
+3. Add input validation, rate limits, timeouts, retries where safe, and budget controls.
+4. Log useful traces and metrics without exposing sensitive prompt or document content.
+5. Roll out gradually, monitor quality and reliability, and keep a rollback path.
+
+Question 7. Tell me about a time a technical decision or project did not go as planned. What did you do?
+
+Expected answer flow:
+1. Set the context and explain the goal you were working toward.
+2. Describe the specific challenge and your responsibility without blaming others.
+3. Explain the actions you took, including how you communicated and used evidence.
+4. Share the outcome honestly, including what did not work.
+5. End with what you learned and how it changed your approach.
