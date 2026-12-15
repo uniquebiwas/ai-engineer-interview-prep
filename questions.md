@@ -128,7 +128,7 @@ Expected answer:
 - LLM hallucination.
 - Conflicting retrieved documents.
 - Poor generation model.
-Solutions include better context formatting, grounded prompting, answer validation, and reranking.
+First inspect the actual retrieved chunks and prompt. Then improve context formatting and grounding instructions, filter or rerank irrelevant material, and validate answers against the evidence.
 
 Q2. What is the difference between Recall@K and Precision@K in retrieval systems?
 
@@ -379,12 +379,31 @@ Expected answer:
 - An Agentic AI system can choose and carry out multiple steps, such as calling tools or delegating subtasks, then use their results to decide what to do next.
 - Use the simplest approach that meets the need: retrieval does not require autonomous agents, and multi-agent coordination is justified only when it measurably helps.
 
+Q11. What is task delegation in CrewAI, and when is it useful?
+
+Expected answer:
+- Task delegation assigns a bounded subtask to an agent with the appropriate role, tools, and context.
+- In a hierarchical workflow, a manager can divide a broad request into subtasks, assign them to specialists, and combine validated results.
+- For example, a market-research manager could delegate competitor research and data analysis before asking a writer to prepare a report.
+- Define each delegated task's expected output and completion criteria, and validate results before using them downstream.
+- Keep delegation bounded; unnecessary subtasks increase latency, cost, and failure opportunities.
+
+Q12. A five-agent CrewAI workflow is expensive and slow. How would you reduce its token usage and execution cost without lowering quality?
+
+Expected answer:
+1. Trace token usage and latency by agent and task to identify expensive or redundant steps.
+2. Remove agents that do not provide measurable value, and use deterministic code or a single agent for simple steps.
+3. Pass concise, structured outputs instead of full conversation histories between agents.
+4. Use smaller or less expensive models for lower-risk tasks, and reserve stronger models for work that needs them.
+5. Cache reusable results and limit retries and delegation to justified cases.
+6. Re-run the evaluation set and compare quality, cost, and latency against the baseline before deploying changes.
+
 6. LangGraph vs CrewAI – Architecture Decisions
 Q1. You are building an AI application that requires five agents, conditional routing, persistent state, and human approval. Which framework would you choose? Why?
 
 Expected answer:
 
-CrewAI emphasizes role-based agents and task delegation, while LangGraph provides explicit control over state, conditional routing, cycles, persistence, and human approval. LangGraph is a strong choice when those workflow guarantees matter. CrewAI can be integrated for specialized collaboration when that added layer is justified.
+CrewAI emphasizes role-based agents and task delegation, while LangGraph provides explicit control over state, conditional routing, cycles, persistence, and human approval. LangGraph is a strong choice when those workflow guarantees matter. For example, a customer-support workflow that verifies identity, checks refund eligibility, and requires approval before a refund benefits from explicit state transitions, authorization checks, and controlled side effects. CrewAI can be integrated for specialized collaboration when that added layer is justified.
 
 Q2. Can a LangGraph node execute a CrewAI workflow? Explain how.
 
@@ -793,19 +812,7 @@ I could also retrieve multiple relevant chunks and combine them before sending t
 
 For complex questions, I might use query expansion or more advanced retrieval techniques.
 
-Q33. Your application retrieves the correct document, but the LLM still provides an incorrect answer. What could be the reason?
-
-Expected answer:
-
-Possible reasons include:
-- The retrieved context is incomplete.
-- The prompt is unclear.
-- The LLM is ignoring the provided context.
-- Too much irrelevant information is included.
-- The model is hallucinating.
-I would inspect the actual prompt and retrieved context before changing the model.
-
-Q34. If you upload a new version of an existing document, how would you update the RAG system?
+Q33. If you upload a new version of an existing document, how would you update the RAG system?
 
 Expected answer:
 
